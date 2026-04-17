@@ -1,0 +1,8 @@
+{
+  "best_model": "logistic_regression",
+  "accuracy": 1.0,
+  "all_results": {
+    "logistic_regression": 1.0,
+    "naive_bayes": 1.0
+  }
+}

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinSent AI — Financial News Sentiment Analysis</title>
+    <meta name="description" content="AI-powered financial news sentiment analyzer using NLP and Machine Learning to classify news as Positive, Negative, or Neutral.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                </div>
+                <span class="logo-text">FinSent<span class="logo-accent">AI</span></span>
+            </div>
+            <nav class="nav">
+                <a href="#analyzer" class="nav-link active" data-section="analyzer">Analyzer</a>
+                <a href="#metrics" class="nav-link" data-section="metrics">Metrics</a>
+                <a href="#about" class="nav-link" data-section="about">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    NLP-Powered Sentiment Engine
+                </div>
+                <h1 class="hero-title">
+                    Financial News<br>
+                    <span class="gradient-text">Sentiment Analysis</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Harness the power of Natural Language Processing to classify financial news 
+                    into <strong>Positive</strong>, <strong>Negative</strong>, and <strong>Neutral</strong> sentiments 
+                    with 87%+ accuracy.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-accuracy">87%</div>
+                        <div class="stat-label">Model Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">4,500+</div>
+                        <div class="stat-label">Training Samples</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">2</div>
+                        <div class="stat-label">ML Models</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Sentiment Classes</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analyzer Section -->
+        <section class="section" id="analyzer">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Sentiment <span class="gradient-text">Analyzer</span></h2>
+                    <p class="section-desc">Paste any financial news headline or article excerpt to analyze its sentiment.</p>
+                </div>
+
+                <div class="analyzer-grid">
+                    <!-- Input Panel -->
+                    <div class="panel input-panel">
+                        <div class="panel-header">
+                            <div class="panel-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="panel-title">Input Text</h3>
+                        </div>
+                        <textarea 
+                            id="news-input" 
+                            class="text-input" 
+                            placeholder="e.g., Apple reports record quarterly earnings, beating analyst expectations by 15%..."
+                            rows="6"
+                        ></textarea>
+                        <div class="input-actions">
+                            <button id="analyze-btn" class="btn btn-primary" onclick="analyzeText()">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                                Analyze Sentiment
+                            </button>
+                            <button class="btn btn-ghost" onclick="clearInput()">Clear</button>
+                        </div>
+
+                        <!-- Sample Texts -->
+                        <div class="samples">
+                            <p class="samples-label">Try a sample:</p>
+                            <div class="sample-chips">
+                                <button class="chip chip-positive" onclick="useSample('positive')">📈 Positive</button>
+                                <button class="chip chip-negative" onclick="useSample('negative')">📉 Negative</button>
+                                <button class="chip chip-neutral" onclick="useSample('neutral')">📊 Neutral</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Result Panel -->
+                    <div class="panel result-panel" id="result-panel">
+                        <div class="panel-header">
+                            <div class="panel-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="panel-title">Analysis Result</h3>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div class="result-empty" id="result-empty">
+                            <div class="empty-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                                </svg>
+                            </div>
+                            <p>Enter financial news text and click <strong>Analyze</strong> to see results</p>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div class="result-loading hidden" id="result-loading">
+                            <div class="loader">
+                                <div class="loader-ring"></div>
+                                <div class="loader-ring"></div>
+                                <div class="loader-ring"></div>
+                            </div>
+                            <p>Analyzing sentiment...</p>
+                        </div>
+
+                        <!-- Result Content -->
+                        <div class="result-content hidden" id="result-content">
+                            <!-- Sentiment Badge -->
+                            <div class="sentiment-result" id="sentiment-badge">
+                                <div class="sentiment-icon" id="sentiment-icon"></div>
+                                <div class="sentiment-label" id="sentiment-label"></div>
+                            </div>
+
+                            <!-- Confidence Bars -->
+                            <div class="confidence-section">
+                                <h4 class="confidence-title">Confidence Breakdown</h4>
+                                <div class="confidence-bars" id="confidence-bars"></div>
+                            </div>
+
+                            <!-- Processed Text -->
+                            <div class="processed-section">
+                                <h4 class="processed-title">Preprocessed Text</h4>
+                                <div class="processed-text" id="processed-text"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Batch Analyzer -->
+        <section class="section" id="batch">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Batch <span class="gradient-text">Analysis</span></h2>
+                    <p class="section-desc">Analyze multiple headlines at once. Enter one headline per line.</p>
+                </div>
+                <div class="panel">
+                    <textarea id="batch-input" class="text-input" rows="6" placeholder="Enter multiple headlines, one per line...&#10;&#10;Tesla stock surges 15% after record delivery numbers&#10;Federal Reserve raises interest rates by 50 basis points&#10;Apple announces annual shareholder meeting date"></textarea>
+                    <div class="input-actions">
+                        <button id="batch-btn" class="btn btn-primary" onclick="batchAnalyze()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            Analyze All
+                        </button>
+                    </div>
+                    <div id="batch-results" class="batch-results hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metrics Section -->
+        <section class="section" id="metrics">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Model <span class="gradient-text">Performance</span></h2>
+                    <p class="section-desc">Comparative analysis of Logistic Regression and Naive Bayes classifiers.</p>
+                </div>
+
+                <div class="metrics-grid" id="metrics-grid">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Confusion Matrices -->
+                <div class="matrix-grid" id="matrix-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+                    <p class="section-desc">A deep dive into the NLP pipeline behind FinSent AI.</p>
+                </div>
+
+                <div class="pipeline-grid">
+                    <div class="pipeline-card">
+                        <div class="pipeline-step">01</div>
+                        <div class="pipeline-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                        </div>
+                        <h3 class="pipeline-title">Data Collection</h3>
+                        <p class="pipeline-desc">Financial news headlines are collected and labeled into three sentiment categories: Positive, Negative, and Neutral.</p>
+                    </div>
+
+                    <div class="pipeline-card">
+                        <div class="pipeline-step">02</div>
+                        <div class="pipeline-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="pipeline-title">Text Preprocessing</h3>
+                        <p class="pipeline-desc">Tokenization, stop-word removal, lemmatization, and text normalization prepare raw text for machine learning.</p>
+                    </div>
+
+                    <div class="pipeline-card">
+                        <div class="pipeline-step">03</div>
+                        <div class="pipeline-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                        </div>
+                        <h3 class="pipeline-title">TF-IDF Vectorization</h3>
+                        <p class="pipeline-desc">Term Frequency–Inverse Document Frequency converts text into meaningful numerical feature vectors for model input.</p>
+                    </div>
+
+                    <div class="pipeline-card">
+                        <div class="pipeline-step">04</div>
+                        <div class="pipeline-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="pipeline-title">Model Training</h3>
+                        <p class="pipeline-desc">Logistic Regression and Naive Bayes classifiers are trained with hyperparameter tuning via GridSearchCV.</p>
+                    </div>
+
+                    <div class="pipeline-card">
+                        <div class="pipeline-step">05</div>
+                        <div class="pipeline-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="pipeline-title">Evaluation</h3>
+                        <p class="pipeline-desc">Models are evaluated with accuracy, precision, recall, F1-score, and confusion matrices on held-out test data.</p>
+                    </div>
+
+                    <div class="pipeline-card">
+                        <div class="pipeline-step">06</div>
+                        <div class="pipeline-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </div>
+                        <h3 class="pipeline-title">Deployment</h3>
+                        <p class="pipeline-desc">The best-performing model is deployed via a Flask API with a modern web interface for real-time predictions.</p>
+                    </div>
+                </div>
+
+                <!-- Tech Stack -->
+                <div class="tech-stack">
+                    <h3 class="tech-title">Technology Stack</h3>
+                    <div class="tech-chips">
+                        <span class="tech-chip">Python</span>
+                        <span class="tech-chip">Scikit-learn</span>
+                        <span class="tech-chip">NLTK</span>
+                        <span class="tech-chip">Pandas</span>
+                        <span class="tech-chip">NumPy</span>
+                        <span class="tech-chip">Flask</span>
+                        <span class="tech-chip">TF-IDF</span>
+                        <span class="tech-chip">Logistic Regression</span>
+                        <span class="tech-chip">Naive Bayes</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>Built with <span class="footer-heart">♥</span> using NLP &amp; Machine Learning</p>
+            <p class="footer-sub">FinSent AI — Financial News Sentiment Analysis</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
